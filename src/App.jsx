@@ -20,7 +20,7 @@ function App() {
         detailedPokemon.sort((a, b) => a.id - b.id);
         setPokemonList(detailedPokemon);
       } catch (error) {
-        console.error("Erreur de chargement :", error);
+        console.error("Loading error :", error);
       } finally {
         setLoading(false);
       }
@@ -35,14 +35,14 @@ function App() {
 
   return (
     <div className="app-container">
-      <h1 className="app-title">Mon Pokédex (100 Pokémon)</h1>
+      <h1 className="app-title">Pokedex</h1>
 
       {}
       {!loading && (
         <div className="search-container">
           <input
             type="text"
-            placeholder="Rechercher un Pokémon par nom..."
+            placeholder="Search for a Pokemon by name..."
             className="search-input"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -51,11 +51,11 @@ function App() {
       )}
 
       {loading ? (
-        <p className="loading-text">Chargement des 100 Pokémon en cours...</p>
+        <p className="loading-text">Loading 100 Pokemon...</p>
       ) : filteredPokemon.length > 0 ? (
         <PokemonList pokemonList={filteredPokemon} />
       ) : (
-        <p className="no-results">Aucun Pokémon trouvé pour "{searchTerm}".</p>
+        <p className="no-results">No Pokémon found for "{searchTerm}".</p>
       )}
     </div>
   );

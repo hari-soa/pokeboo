@@ -6,7 +6,7 @@ export const get100PokemonList = async () => {
     const data = await response.json();
     return data.results;
   } catch (error) {
-    console.error("Erreur lors de la récupération de la liste :", error);
+    console.error("Error retrieving list :", error);
   }
 };
 
@@ -22,6 +22,6 @@ export const getPokemonDetails = async (url) => {
       types: data.types.map((t) => t.type.name),
     };
   } catch (error) {
-    console.error("Erreur lors de la récupération des détails :", error);
+    console.error("Error retrieving details :", error);
   }
 };
