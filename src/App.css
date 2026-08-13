@@ -1,3 +1,27 @@
+:root {
+  --primary-color: #ffffff;
+  --secondary-color: #333;
+  --text-color: #666;
+  --grass-color: #78c850;
+  --fire-color: #f08030;
+  --water-color: #6890f0;
+  --bug-color: #a8b820;
+  --normal-color: #a8a878;
+  --poison-color: #a040a0;
+  --electric-color: #f8d030;
+  --ground-color: #e0c068;
+  --fairy-color: #ee99ac;
+  --fighting-color: #c03028;
+  --psychic-color: #f85888;
+  --rock-color: #b8a038;
+  --ghost-color: #705598;
+  --ice-color: #98d8d8;
+  --dragon-color: #7038f8;
+  --steel-color: #b8b8d0;
+  --dark-color: #705848;
+  --flying-color: #a890f0;
+}
+
 body {
   font-family: Arial, sans-serif;
   background-color: #9c0000;
@@ -13,7 +37,7 @@ body {
 
 .app-title {
   text-align: center;
-  color: #ffffff;
+  color: var(--primary-color);
   font-size: 4rem;
   padding-bottom: 20px;
 }
@@ -21,7 +45,7 @@ body {
 .loading-text {
   text-align: center;
   font-size: 1.2rem;
-  color: #666;
+  color: var(--text-color);
   margin-top: 40px;
 }
 
@@ -33,7 +57,7 @@ body {
 }
 
 .pokemon-card {
-  background-color: #ffffff;
+  background-color: var(--primary-color);
   border-radius: 12px;
   padding: 35px;
   text-align: center;
@@ -81,70 +105,69 @@ body {
   font-size: 0.75rem;
   font-weight: bold;
   text-transform: capitalize;
-  color: #ffffff;
+  color: var(--primary-color);
 }
 
 .type-badge.grass {
-  background-color: #78c850;
+  background-color: var(--grass-color);
 }
 .type-badge.fire {
-  background-color: #f08030;
+  background-color: var(--fire-color);
 }
 .type-badge.water {
-  background-color: #6890f0;
+  background-color: var(--water-color);
 }
 .type-badge.bug {
-  background-color: #a8b820;
+  background-color: var(--bug-color);
 }
 .type-badge.normal {
-  background-color: #a8a878;
-  color: #333;
+  background-color: var(--normal-color);
+  color: var(--secondary-color);
 }
 .type-badge.poison {
-  background-color: #a040a0;
+  background-color: var(--poison-color);
 }
 .type-badge.electric {
-  background-color: #f8d030;
-  color: #333;
+  background-color: var(--electric-color);
+  color: var(--secondary-color);
 }
 .type-badge.ground {
-  background-color: #e0c068;
-  color: #333;
+  background-color: var(--ground-color);
+  color: var(--secondary-color);
 }
 .type-badge.fairy {
-  background-color: #ee99ac;
+  background-color: var(--fairy-color);
 }
 .type-badge.fighting {
-  background-color: #c03028;
+  background-color: var(--fighting-color);
 }
 .type-badge.psychic {
-  background-color: #f85888;
+  background-color: var(--psychic-color);
 }
 .type-badge.rock {
-  background-color: #b8a038;
+  background-color: var(--rock-color);
 }
 .type-badge.ghost {
-  background-color: #705598;
+  background-color: var(--ghost-color);
 }
 .type-badge.ice {
-  background-color: #98d8d8;
-  color: #333;
+  background-color: var(--ice-color);
+  color: var(--secondary-color);
 }
 .type-badge.dragon {
-  background-color: #7038f8;
+  background-color: var(--dragon-color);
 }
 .type-badge.steel {
-  background-color: #b8b8d0;
-  color: #333;
+  background-color: var(--steel-color);
+  color: var(--secondary-color);
 }
 .type-badge.dark {
-  background-color: #705848;
+  background-color: var(--dark-color);
 }
 .type-badge.flying {
-  background-color: #a890f0;
+  background-color: var(--flying-color);
 }
 
-/* Conteneur de la barre de recherche */
 .search-container {
   display: flex;
   justify-content: center;
@@ -169,6 +192,6 @@ body {
 .no-results {
   text-align: center;
   font-size: 1.1rem;
-  color: #666;
+  color: var(--text-color);
   margin-top: 30px;
 }
