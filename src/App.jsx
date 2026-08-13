@@ -55,7 +55,7 @@ function App() {
       ) : filteredPokemon.length > 0 ? (
         <PokemonList pokemonList={filteredPokemon} />
       ) : (
-        <p className="no-results">No Pokémon found for "{searchTerm}".</p>
+        <p className="no-results">No Pokemon found for "{searchTerm}".</p>
       )}
     </div>
   );
