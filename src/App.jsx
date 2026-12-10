@@ -1,7 +1,13 @@
 import { useState, useEffect } from "react";
 import { get100PokemonList, getPokemonDetails } from "./api/pokeapi";
 import PokemonList from "./components/PokemonList";
-import "./App.css";
+import SearchBar from "./components/SearchBar";
+import {
+  APP_CONTAINER,
+  APP_TITLE,
+  LOADING_TEXT,
+  NO_RESULTS,
+} from "./styles/app";
 
 function App() {
   const [pokemonList, setPokemonList] = useState([]);
@@ -20,7 +26,7 @@ function App() {
         detailedPokemon.sort((a, b) => a.id - b.id);
         setPokemonList(detailedPokemon);
       } catch (error) {
-        console.error("Loading error :", error);
+        console.error("Loading error:", error);
       } finally {
         setLoading(false);
       }
@@ -34,28 +40,21 @@ function App() {
   );
 
   return (
-    <div className="app-container">
-      <h1 className="app-title">Pokedex</h1>
+    <div style={APP_CONTAINER}>
+      <h1 style={APP_TITLE}>Pokedex</h1>
 
-      {}
       {!loading && (
-        <div className="search-container">
-          <input
-            type="text"
-            placeholder="Search for a Pokemon by name..."
-            className="search-input"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
+        <SearchBar value={searchTerm} onChange={setSearchTerm} />
       )}
 
       {loading ? (
-        <p className="loading-text">Loading 100 Pokemon...</p>
+        <p style={LOADING_TEXT}>Loading 100 Pokemon...</p>
       ) : filteredPokemon.length > 0 ? (
         <PokemonList pokemonList={filteredPokemon} />
       ) : (
-        <p className="no-results">Pokemon not found for "{searchTerm}".</p>
+        <p style={NO_RESULTS}>
+          Pokemon not found for &quot;{searchTerm}&quot;.
+        </p>
       )}
     </div>
   );
