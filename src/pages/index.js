@@ -5,7 +5,7 @@ export default function HomePage() {
   return (
     <>
       <Head>
-        <title>Pokedex</title>
+        <title>Pokédex</title>
       </Head>
       <main>
         <PokedexApp />

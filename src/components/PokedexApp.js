@@ -80,13 +80,10 @@ export default function PokedexApp() {
       <header className={HEADER}>
         <div className={BADGE}>
           <span className={BADGE_DOT} />
-          National Pokedex
+          National Pokédex
         </div>
-        <h1 className={TITLE}>Pokedex</h1>
-        <p className={SUBTITLE}>
-          Browse the complete National Dex with official artwork, type badges,
-          and instant search.
-        </p>
+        <h1 className={TITLE}>Pokédex</h1>
+        <p className={SUBTITLE}>Search by name or number.</p>
       </header>
 
       {error && <div className={ERROR_BOX}>{error}</div>}
