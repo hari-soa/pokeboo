@@ -33,7 +33,7 @@ export default function SearchBar({ value, onChange, total, filtered }) {
             type="search"
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder="Search Pokemon by name or number..."
+            placeholder="Search by name or number..."
             className={SEARCH_INPUT}
             autoComplete="off"
           />
@@ -46,7 +46,7 @@ export default function SearchBar({ value, onChange, total, filtered }) {
       </div>
       <p className={SEARCH_META}>
         Showing <span className={SEARCH_COUNT}>{filtered}</span> of{" "}
-        <span className={SEARCH_COUNT}>{total}</span> Pokemon
+        <span className={SEARCH_COUNT}>{total}</span> Pokémon
       </p>
     </div>
   );

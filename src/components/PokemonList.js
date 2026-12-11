@@ -6,7 +6,7 @@ export default function PokemonList({ pokemonList }) {
     return (
       <div className={EMPTY_WRAP}>
         <div className={EMPTY_SPINNER} />
-        <p className={EMPTY_TEXT}>No Pokemon match your search</p>
+        <p className={EMPTY_TEXT}>No Pokémon found</p>
       </div>
     );
   }

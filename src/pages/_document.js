@@ -7,7 +7,7 @@ export default function Document() {
       <Head>
         <meta
           name="description"
-          content="Explore every Pokemon with a modern Next.js Pokedex powered by PokeAPI"
+          content="Search the National Pokédex by name or number."
         />
       </Head>
       <body className={BODY}>
