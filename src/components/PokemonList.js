@@ -11,8 +11,7 @@ export default function PokemonList({ pokemonList, hasMore, onViewMore }) {
   if (!pokemonList.length) {
     return (
       <div className={EMPTY_WRAP}>
-        <div className={EMPTY_SPINNER} />
-        <p className={EMPTY_TEXT}>No Pokémon found</p>
+        <p className={EMPTY_TEXT}>No Pokemon match your search</p>
       </div>
     );
   }
