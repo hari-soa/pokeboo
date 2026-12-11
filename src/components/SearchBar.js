@@ -10,7 +10,7 @@ import {
   SEARCH_COUNT,
 } from "@/styles/searchBar";
 
-export default function SearchBar({ value, onChange, total, filtered }) {
+export default function SearchBar({ value, onChange, total, visible }) {
   return (
     <div className={SEARCH_ROOT}>
       <div className={SEARCH_GROUP}>
@@ -45,7 +45,7 @@ export default function SearchBar({ value, onChange, total, filtered }) {
         </div>
       </div>
       <p className={SEARCH_META}>
-        Showing <span className={SEARCH_COUNT}>{filtered}</span> of{" "}
+        Showing <span className={SEARCH_COUNT}>{visible}</span> of{" "}
         <span className={SEARCH_COUNT}>{total}</span> Pokemon
       </p>
     </div>
