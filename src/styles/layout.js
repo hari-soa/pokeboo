@@ -1,0 +1,20 @@
+export const PAGE_SHELL = "mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8";
+export const HEADER = "mb-10 text-center";
+export const BADGE =
+  "mb-4 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-red-400";
+export const BADGE_DOT = "h-2 w-2 rounded-full bg-red-500 animate-pulse";
+export const TITLE =
+  "bg-gradient-to-r from-white via-white to-red-300 bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl";
+export const SUBTITLE = "mx-auto mt-4 max-w-lg text-pokedex-muted";
+export const ERROR_BOX =
+  "mx-auto mb-8 max-w-md rounded-2xl border border-red-500/30 bg-red-500/10 px-6 py-5 text-center text-red-300";
+export const LOADER_WRAP = "mx-auto flex max-w-md flex-col items-center gap-4 py-20";
+export const SPINNER =
+  "h-14 w-14 rounded-full border-4 border-red-500/30 border-t-red-500 animate-spin";
+export const LOADER_TEXT = "text-pokedex-muted";
+export const PROGRESS_TRACK = "h-2 w-full overflow-hidden rounded-full bg-white/10";
+export const PROGRESS_BAR =
+  "h-full rounded-full bg-gradient-to-r from-red-600 to-amber-400 transition-all duration-300";
+export const STICKY_SEARCH =
+  "sticky top-0 z-20 -mx-4 mb-10 bg-gradient-to-b from-pokedex-dark via-pokedex-dark/95 to-transparent px-4 pb-6 pt-2 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8";
+export const BODY = "antialiased";
