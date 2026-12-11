@@ -15,26 +15,36 @@ A modern National Pokedex built with **Next.js** and **Tailwind CSS**. It loads 
 
 - **Framework**: [Next.js](https://nextjs.org/) (App Router)
 - **UI**: [React](https://react.dev/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) v4
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) with class constants in `src/styles`
 - **API**: [PokeAPI](https://pokeapi.co/)
 - **Images**: `next/image` with remote GitHub sprite host
 
 ## Project Structure
 
 ```text
-app/
+src/
+├── api/
+│   └── pokeapi.js
 ├── components/
-│   ├── PokedexApp.js       # Client shell (data load and search)
-│   ├── PokemonCard.js      # Card with artwork and types
-│   ├── PokemonList.js      # Responsive grid
-│   └── SearchBar.js        # Search input and counters
-├── globals.css             # Tailwind import and theme tokens
-├── layout.js               # Root layout and metadata
-└── page.js                 # Home page
-lib/
-├── pokeapi.js              # PokeAPI helpers (full catalog)
-└── typeColors.js           # Type badge Tailwind classes
-public/                     # Static assets
+│   ├── PokedexApp.js
+│   ├── PokemonCard.js
+│   ├── PokemonList.js
+│   └── SearchBar.js
+├── pages/
+│   ├── _app.js
+│   ├── _document.js
+│   └── index.js
+└── styles/
+    ├── globals.css
+    ├── layout.js
+    ├── pokemonCard.js
+    ├── pokemonList.js
+    ├── searchBar.js
+    └── typeColors.js
+public/
+└── icons/
+    ├── favicon.svg
+    └── icons.svg
 ```
 
 ## Getting Started
