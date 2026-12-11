@@ -7,6 +7,7 @@ A modern National Pokedex built with **Next.js** and **Tailwind CSS**. It loads 
 - **Full National Dex**: Fetches every Pokemon available from PokeAPI (no hard-coded limit of 100)
 - **Batched loading**: Detail requests run in batches of 40 with a live progress bar
 - **Instant search**: Filter by name or Pokedex number without extra network calls
+- **View more**: Displays up to 100 Pokemon at a time, with search across the full catalog
 - **Type badges**: Color-coded badges for every official type
 - **Responsive grid**: Adaptive layout from 2 to 6 columns
 - **Polished UI**: Dark theme, gradient accents, glass-style cards, sticky search bar

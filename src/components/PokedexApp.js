@@ -18,9 +18,12 @@ import {
   STICKY_SEARCH,
 } from "@/styles/layout";
 
+const PAGE_SIZE = 100;
+
 export default function PokedexApp() {
   const [pokemonList, setPokemonList] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState({ loaded: 0, total: 0 });
   const [error, setError] = useState(null);
@@ -68,6 +71,7 @@ export default function PokedexApp() {
     );
   }, [pokemonList, searchTerm]);
 
+  const visiblePokemon = filteredPokemon.slice(0, visibleCount);
   const progressPercent =
     progress.total > 0 ? Math.round((progress.loaded / progress.total) * 100) : 0;
 
@@ -103,12 +107,19 @@ export default function PokedexApp() {
           <div className={STICKY_SEARCH}>
             <SearchBar
               value={searchTerm}
-              onChange={setSearchTerm}
-              total={pokemonList.length}
-              filtered={filteredPokemon.length}
+              onChange={(value) => {
+                setSearchTerm(value);
+                setVisibleCount(PAGE_SIZE);
+              }}
+              total={filteredPokemon.length}
+              visible={visiblePokemon.length}
             />
           </div>
-          <PokemonList pokemonList={filteredPokemon} />
+          <PokemonList
+            pokemonList={visiblePokemon}
+            hasMore={visiblePokemon.length < filteredPokemon.length}
+            onViewMore={() => setVisibleCount((count) => count + PAGE_SIZE)}
+          />
         </>
       )}
     </div>

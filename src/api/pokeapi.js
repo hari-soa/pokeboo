@@ -7,7 +7,7 @@ export async function getPokemonList() {
   }
   const { count } = await countResponse.json();
 
-  const response = await fetch(`${BASE_URL}/pokemon?limit=100&offset=0`);
+  const response = await fetch(`${BASE_URL}/pokemon?limit=${count}&offset=0`);
   if (!response.ok) {
     throw new Error("Failed to fetch Pokemon list");
   }
