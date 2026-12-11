@@ -1,10 +1,15 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+import { BODY_STYLE, ROOT_STYLE } from "./styles/global";
 
-createRoot(document.getElementById('root')).render(
+Object.assign(document.body.style, BODY_STYLE);
+
+const rootElement = document.getElementById("root");
+Object.assign(rootElement.style, ROOT_STYLE);
+
+createRoot(rootElement).render(
   <StrictMode>
     <App />
   </StrictMode>,
-)
+);
