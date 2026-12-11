@@ -23,6 +23,7 @@ export async function getPokemonDetails(url) {
   const data = await response.json();
   return {
     id: data.id,
+    speciesId: Number(data.species.url.split("/").filter(Boolean).pop()),
     name: data.name,
     image:
       data.sprites.other?.["official-artwork"]?.front_default ||

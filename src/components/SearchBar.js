@@ -8,9 +8,20 @@ import {
   SEARCH_CLEAR,
   SEARCH_META,
   SEARCH_COUNT,
+  REGION_FILTER,
+  REGION_LABEL,
+  REGION_SELECT,
 } from "@/styles/searchBar";
 
-export default function SearchBar({ value, onChange, total, visible }) {
+export default function SearchBar({
+  value,
+  onChange,
+  total,
+  visible,
+  regions,
+  selectedRegion,
+  onRegionChange,
+}) {
   return (
     <div className={SEARCH_ROOT}>
       <div className={SEARCH_GROUP}>
@@ -43,6 +54,24 @@ export default function SearchBar({ value, onChange, total, visible }) {
             </button>
           )}
         </div>
+      </div>
+      <div className={REGION_FILTER}>
+        <label className={REGION_LABEL} htmlFor="pokedex-region">
+          Region
+        </label>
+        <select
+          id="pokedex-region"
+          className={REGION_SELECT}
+          value={selectedRegion}
+          onChange={(event) => onRegionChange(event.target.value)}
+        >
+          <option value="all">All regions</option>
+          {regions.map((region) => (
+            <option key={region.id} value={region.id}>
+              {region.name}
+            </option>
+          ))}
+        </select>
       </div>
       <p className={SEARCH_META}>
         Showing <span className={SEARCH_COUNT}>{visible}</span> of{" "}

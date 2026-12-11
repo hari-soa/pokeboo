@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { getAllPokemonDetails } from "@/lib/pokeapi";
+import { REGIONS } from "@/lib/regions";
 import SearchBar from "@/components/SearchBar";
 import PokemonList from "@/components/PokemonList";
 import {
@@ -25,6 +26,7 @@ const PAGE_SIZE = 100;
 export default function PokedexApp() {
   const [pokemonList, setPokemonList] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedRegion, setSelectedRegion] = useState("all");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState({ loaded: 0, total: 0 });
@@ -64,14 +66,23 @@ export default function PokedexApp() {
 
   const filteredPokemon = useMemo(() => {
     const term = searchTerm.toLowerCase().trim();
-    if (!term) return pokemonList;
-    return pokemonList.filter(
-      (pokemon) =>
+    const region = REGIONS.find(({ id }) => id === selectedRegion);
+
+    return pokemonList.filter((pokemon) => {
+      const matchesSearch =
+        !term ||
         pokemon.name.toLowerCase().includes(term) ||
         String(pokemon.id).includes(term) ||
-        String(pokemon.id).padStart(4, "0").includes(term),
-    );
-  }, [pokemonList, searchTerm]);
+        String(pokemon.id).padStart(4, "0").includes(term);
+      const matchesRegion =
+        selectedRegion === "all" ||
+        (region &&
+          pokemon.speciesId >= region.firstDexNumber &&
+          pokemon.speciesId <= region.lastDexNumber);
+
+      return matchesSearch && matchesRegion;
+    });
+  }, [pokemonList, searchTerm, selectedRegion]);
 
   const visiblePokemon = filteredPokemon.slice(0, visibleCount);
   const progressPercent =
@@ -108,6 +119,12 @@ export default function PokedexApp() {
               value={searchTerm}
               onChange={(value) => {
                 setSearchTerm(value);
+                setVisibleCount(PAGE_SIZE);
+              }}
+              regions={REGIONS}
+              selectedRegion={selectedRegion}
+              onRegionChange={(value) => {
+                setSelectedRegion(value);
                 setVisibleCount(PAGE_SIZE);
               }}
               total={filteredPokemon.length}

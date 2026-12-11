@@ -7,6 +7,7 @@ A modern National Pokedex built with **Next.js** and **Tailwind CSS**. It loads 
 - **Full National Dex**: Fetches every Pokemon available from PokeAPI (no hard-coded limit of 100)
 - **Batched loading**: Detail requests run in batches of 40 with a live progress bar
 - **Instant search**: Filter by name or Pokedex number without extra network calls
+- **Region filter**: Browse Pokémon introduced in Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, Hisui, or Paldea
 - **View more**: Displays up to 100 Pokemon at a time, with search across the full catalog
 - **Type badges**: Color-coded badges for every official type
 - **Responsive grid**: Adaptive layout from 2 to 6 columns
@@ -85,4 +86,5 @@ npm start
 
 - Catalog size is resolved dynamically from PokeAPI (`count`), then all entries are requested
 - Detail requests are batched (40 at a time), sorted by official id, and reported via a progress callback
+- Region filters use each Pokémon species' National Pokédex number
 - Search runs entirely on the client against the loaded catalog
