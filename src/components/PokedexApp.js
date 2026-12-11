@@ -97,8 +97,7 @@ export default function PokedexApp() {
           <span className={BADGE_DOT} />
           National Pokedex
         </div>
-        <h1 className={TITLE}>Pokedex</h1>
-        <p className={SUBTITLE}>Search by name or number.</p>
+        <h1 className={TITLE}>Pokeboo</h1>
       </header>
 
       {error && <div className={ERROR_BOX}>{error}</div>}
