@@ -73,10 +73,6 @@ export default function SearchBar({
           </select>
         </div>
       </div>
-      <p className={SEARCH_META}>
-        Showing <span className={SEARCH_COUNT}>{visible}</span> of{" "}
-        <span className={SEARCH_COUNT}>{total}</span> Pokemon
-      </p>
     </div>
   );
 }
