@@ -47,7 +47,11 @@ export default function SearchBar({
             autoComplete="off"
           />
           {value && (
-            <button type="button" onClick={() => onChange("")} className={SEARCH_CLEAR}>
+            <button
+              type="button"
+              onClick={() => onChange("")}
+              className={SEARCH_CLEAR}
+            >
               Clear
             </button>
           )}
@@ -71,7 +75,7 @@ export default function SearchBar({
       </div>
       <p className={SEARCH_META}>
         Showing <span className={SEARCH_COUNT}>{visible}</span> of{" "}
-        <span className={SEARCH_COUNT}>{total}</span> Pokémon
+        <span className={SEARCH_COUNT}>{total}</span> Pokemon
       </p>
     </div>
   );

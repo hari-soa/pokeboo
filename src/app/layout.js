@@ -2,8 +2,8 @@ import "@/styles/globals.css";
 import { BODY } from "@/styles/layout";
 
 export const metadata = {
-  title: "Pokédex",
-  description: "Search the National Pokédex by name or number.",
+  title: "Pokedex",
+  description: "Search and explore Pokemon",
 };
 
 export default function RootLayout({ children }) {

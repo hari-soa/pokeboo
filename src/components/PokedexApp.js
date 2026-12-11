@@ -86,16 +86,18 @@ export default function PokedexApp() {
 
   const visiblePokemon = filteredPokemon.slice(0, visibleCount);
   const progressPercent =
-    progress.total > 0 ? Math.round((progress.loaded / progress.total) * 100) : 0;
+    progress.total > 0
+      ? Math.round((progress.loaded / progress.total) * 100)
+      : 0;
 
   return (
     <div className={PAGE_SHELL}>
       <header className={HEADER}>
         <div className={BADGE}>
           <span className={BADGE_DOT} />
-          National Pokédex
+          National Pokedex
         </div>
-        <h1 className={TITLE}>Pokédex</h1>
+        <h1 className={TITLE}>Pokedex</h1>
         <p className={SUBTITLE}>Search by name or number.</p>
       </header>
 
@@ -105,11 +107,16 @@ export default function PokedexApp() {
         <div className={LOADER_WRAP}>
           <div className={SPINNER} />
           <p className={LOADER_TEXT}>
-            Loading National Dex
-            {progress.total > 0 ? ` (${progress.loaded} / ${progress.total})` : "..."}
+            Pokeboo loading...
+            {progress.total > 0
+              ? ` (${progress.loaded} / ${progress.total})`
+              : "..."}
           </p>
           <div className={PROGRESS_TRACK}>
-            <div className={PROGRESS_BAR} style={{ width: `${progressPercent}%` }} />
+            <div
+              className={PROGRESS_BAR}
+              style={{ width: `${progressPercent}%` }}
+            />
           </div>
         </div>
       ) : (
