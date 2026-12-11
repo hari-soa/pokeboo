@@ -10,3 +10,7 @@ export const SEARCH_INPUT =
 export const SEARCH_CLEAR = "text-pokedex-muted hover:text-white text-sm transition";
 export const SEARCH_META = "mt-3 text-center text-sm text-pokedex-muted";
 export const SEARCH_COUNT = "text-white font-medium";
+export const REGION_FILTER = "mt-4 flex items-center justify-between gap-4";
+export const REGION_LABEL = "text-sm font-medium text-pokedex-muted";
+export const REGION_SELECT =
+  "min-w-40 rounded-xl border border-pokedex-border bg-pokedex-card px-3 py-2 text-sm text-white outline-none focus:border-red-500";
