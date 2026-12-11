@@ -1,4 +1,4 @@
-# Pokedex
+# Pokeboo
 
 A modern National Pokedex built with **Next.js** and **Tailwind CSS**. It loads the complete Pokemon catalog from [PokeAPI](https://pokeapi.co/), with official artwork, type badges, height and weight, and instant client-side search.
 
