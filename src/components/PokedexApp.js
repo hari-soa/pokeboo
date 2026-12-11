@@ -1,5 +1,7 @@
+"use client";
+
 import { useEffect, useMemo, useState } from "react";
-import { getAllPokemonDetails } from "@/api/pokeapi";
+import { getAllPokemonDetails } from "@/lib/pokeapi";
 import SearchBar from "@/components/SearchBar";
 import PokemonList from "@/components/PokemonList";
 import {
