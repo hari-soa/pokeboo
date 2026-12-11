@@ -14,7 +14,7 @@ A modern National Pokedex built with **Next.js** and **Tailwind CSS**. It loads 
 
 ## Tech Stack
 
-- **Framework**: [Next.js](https://nextjs.org/) (Pages Router)
+- **Framework**: [Next.js](https://nextjs.org/) (App Router)
 - **UI**: [React](https://react.dev/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) with class constants in `src/styles`
 - **API**: [PokeAPI](https://pokeapi.co/)
@@ -24,17 +24,16 @@ A modern National Pokedex built with **Next.js** and **Tailwind CSS**. It loads 
 
 ```text
 src/
-├── api/
-│   └── pokeapi.js
+├── app/
+│   ├── layout.js
+│   └── page.js
 ├── components/
 │   ├── PokedexApp.js
 │   ├── PokemonCard.js
 │   ├── PokemonList.js
 │   └── SearchBar.js
-├── pages/
-│   ├── _app.js
-│   ├── _document.js
-│   └── index.js
+├── lib/
+│   └── pokeapi.js
 └── styles/
     ├── globals.css
     ├── layout.js
