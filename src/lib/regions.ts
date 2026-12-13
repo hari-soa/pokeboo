@@ -1,4 +1,25 @@
-export const REGIONS = [
+export type RegionId =
+  | "kanto"
+  | "johto"
+  | "hoenn"
+  | "sinnoh"
+  | "unova"
+  | "kalos"
+  | "alola"
+  | "galar"
+  | "hisui"
+  | "paldea";
+
+export type RegionFilter = RegionId | "all";
+
+export interface Region {
+  id: RegionId;
+  name: string;
+  firstDexNumber: number;
+  lastDexNumber: number;
+}
+
+export const REGIONS: readonly Region[] = [
   { id: "kanto", name: "Kanto", firstDexNumber: 1, lastDexNumber: 151 },
   { id: "johto", name: "Johto", firstDexNumber: 152, lastDexNumber: 251 },
   { id: "hoenn", name: "Hoenn", firstDexNumber: 252, lastDexNumber: 386 },
