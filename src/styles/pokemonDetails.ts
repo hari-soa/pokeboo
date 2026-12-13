@@ -11,6 +11,8 @@ export const NAME = "text-xl font-bold capitalize leading-tight";
 export const GENUS = "text-xs text-red-100";
 export const CLOSE_BUTTON =
   "rounded-full bg-black/25 px-3 py-1 text-sm font-semibold hover:bg-black/40";
+export const CRY_BUTTON =
+  "absolute right-2 top-2 z-10 rounded-full bg-black/40 px-3 py-1 text-xs font-semibold hover:bg-black/60";
 export const SCREEN =
   "relative mx-4 mt-4 flex h-44 shrink-0 items-center justify-center rounded-2xl border-4 border-slate-700 bg-gradient-to-b from-sky-900 via-slate-900 to-emerald-900";
 export const SPRITE_WRAP = "pokemon-float";

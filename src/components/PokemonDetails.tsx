@@ -7,6 +7,7 @@ import {
   type Pokemon,
   type PokemonSpecies,
 } from "@/lib/pokeapi";
+import { playCry } from "@/lib/cry";
 import { TYPE_COLORS } from "@/styles/typeColors";
 import { TYPE_BADGE } from "@/styles/pokemonCard";
 import {
@@ -20,6 +21,7 @@ import {
   NAME,
   GENUS,
   CLOSE_BUTTON,
+  CRY_BUTTON,
   SCREEN,
   SPRITE_WRAP,
   SPRITE,
@@ -235,6 +237,15 @@ export default function PokemonDetails({
           </div>
 
           <div className={SCREEN}>
+            {pokemon.cry && (
+              <button
+                type="button"
+                className={CRY_BUTTON}
+                onClick={() => playCry(pokemon.cry)}
+              >
+                Play cry
+              </button>
+            )}
             {sprite && (
               <div className={SPRITE_WRAP}>
                 <Image

@@ -30,6 +30,7 @@ export interface Pokemon {
   height: number;
   weight: number;
   animatedImage: string | null;
+  cry: string | null;
   stats: PokemonStat[];
   abilities: PokemonAbility[];
   moves: PokemonMove[];
@@ -136,6 +137,7 @@ async function getPokemonDetails(url: string): Promise<Pokemon> {
     height: data.height,
     weight: data.weight,
     animatedImage: data.sprites.other?.showdown?.front_default || null,
+    cry: data.cries?.latest || null,
     stats: data.stats.map((item: ApiStat) => ({
       name: item.stat.name,
       value: item.base_stat,

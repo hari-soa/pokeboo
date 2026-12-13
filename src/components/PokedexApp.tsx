@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { getAllPokemonDetails, type Pokemon } from "@/lib/pokeapi";
 import { REGIONS } from "@/lib/regions";
+import { playCry } from "@/lib/cry";
 import SearchBar from "@/components/SearchBar";
 import PokemonList from "@/components/PokemonList";
 import PokemonDetails from "@/components/PokemonDetails";
@@ -134,6 +135,11 @@ export default function PokedexApp() {
     setVisibleCount(visibleCount + PAGE_SIZE);
   }
 
+  function handleSelect(pokemon: Pokemon) {
+    playCry(pokemon.cry);
+    setSelectedPokemon(pokemon);
+  }
+
   const filteredPokemon = allPokemon.filter(
     (pokemon) =>
       matchesSearch(pokemon, searchTerm) &&
@@ -179,7 +185,7 @@ export default function PokedexApp() {
             pokemonList={visiblePokemon}
             hasMore={hasMore}
             onViewMore={handleViewMore}
-            onSelect={setSelectedPokemon}
+            onSelect={handleSelect}
           />
         </>
       )}
