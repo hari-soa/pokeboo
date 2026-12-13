@@ -1,13 +1,23 @@
 import PokemonCard from "@/components/PokemonCard";
+import type { Pokemon } from "@/lib/pokeapi";
 import {
   EMPTY_WRAP,
-  EMPTY_SPINNER,
   EMPTY_TEXT,
   GRID,
   VIEW_MORE_BUTTON,
 } from "@/styles/pokemonList";
 
-export default function PokemonList({ pokemonList, hasMore, onViewMore }) {
+interface PokemonListProps {
+  pokemonList: Pokemon[];
+  hasMore: boolean;
+  onViewMore: () => void;
+}
+
+export default function PokemonList({
+  pokemonList,
+  hasMore,
+  onViewMore,
+}: PokemonListProps) {
   if (!pokemonList.length) {
     return (
       <div className={EMPTY_WRAP}>
