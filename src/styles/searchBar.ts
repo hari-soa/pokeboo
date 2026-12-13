@@ -1,14 +1,12 @@
-export const SEARCH_ROOT = "w-full max-w-xl mx-auto";
-export const SEARCH_GROUP = "relative group";
-export const SEARCH_GLOW =
+export const SEARCH_ROOT: string = "w-full max-w-xl mx-auto";
+export const SEARCH_GROUP: string = "relative group";
+export const SEARCH_GLOW: string =
   "absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-red-600 via-orange-500 to-amber-400 opacity-40 blur group-focus-within:opacity-70 transition duration-300";
-export const SEARCH_BOX =
+export const SEARCH_BOX: string =
   "relative flex items-center gap-3 rounded-2xl bg-pokedex-card border border-pokedex-border px-4 py-3 shadow-xl";
-export const SEARCH_ICON = "h-5 w-5 shrink-0 text-pokedex-muted";
-export const SEARCH_INPUT =
+export const SEARCH_ICON: string = "h-5 w-5 shrink-0 text-pokedex-muted";
+export const SEARCH_INPUT: string =
   "min-w-0 flex-1 bg-transparent text-white placeholder:text-pokedex-muted outline-none text-base";
-export const SEARCH_CLEAR = "text-pokedex-muted hover:text-white text-sm transition";
-export const SEARCH_META = "mt-3 text-center text-sm text-pokedex-muted";
-export const SEARCH_COUNT = "text-white font-medium";
-export const REGION_SELECT =
+export const SEARCH_CLEAR: string = "text-pokedex-muted hover:text-white text-sm transition";
+export const REGION_SELECT: string =
   "w-28 shrink-0 rounded-lg border border-red-500 bg-pokedex-card px-2 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-red-500 sm:w-36";
