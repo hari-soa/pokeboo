@@ -27,8 +27,14 @@ A modern National Pokedex built with **React**, **TypeScript**, **Next.js** and 
 ```text
 src/
 ├── app/
+│   ├── apple-icon.png
+│   ├── favicon.ico
 │   ├── icon.png
+│   ├── icon1.png
+│   ├── icon2.png
+│   ├── icon3.png
 │   ├── layout.tsx
+│   ├── manifest.ts
 │   └── page.tsx
 ├── components/
 │   ├── PokedexApp.tsx
