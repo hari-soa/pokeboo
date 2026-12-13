@@ -9,7 +9,7 @@ A modern National Pokedex built with **React**, **TypeScript**, **Next.js** and 
 - **Instant search**: Filter by name or Pokedex number without extra network calls
 - **Region filter**: Browse Pokémon introduced in Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, Hisui, or Paldea
 - **View more**: Displays up to 100 Pokemon at a time, with search across the full catalog
-- **Pokemon details**: Click a card to flip it open with an animated sprite, description, base stats, abilities and level up moves
+- **Pokemon details**: Click a card to flip it open with a high definition image or an animated sprite, description, base stats, abilities and level up moves
 - **Cries**: Hear the Pokemon cry as soon as you click its card, and replay it from the details view
 - **Type badges**: Color-coded badges for every official type
 - **Responsive grid**: Adaptive layout from 2 to 6 columns
