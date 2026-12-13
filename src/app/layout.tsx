@@ -4,7 +4,7 @@ import "@/styles/globals.css";
 import { BODY } from "@/styles/layout";
 
 export const metadata: Metadata = {
-  title: "Pokedex",
+  title: "PokeBoo",
   description: "Search and explore Pokemon",
 };
 
