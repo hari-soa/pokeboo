@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { getAllPokemonDetails, type Pokemon } from "@/lib/pokeapi";
-import { REGIONS, type Region, type RegionFilter } from "@/lib/regions";
+import { REGIONS } from "@/lib/regions";
 import SearchBar from "@/components/SearchBar";
 import PokemonList from "@/components/PokemonList";
 import {
@@ -22,33 +22,20 @@ import {
 
 const PAGE_SIZE = 100;
 
-interface LoadingProgress {
-  loaded: number;
-  total: number;
-}
-
-function matchesSearchTerm(pokemon: Pokemon, searchTerm: string): boolean {
+function matchesSearch(pokemon: Pokemon, searchTerm: string) {
   const term = searchTerm.toLowerCase().trim();
+  const name = pokemon.name.toLowerCase();
+  const number = String(pokemon.id).padStart(4, "0");
 
-  if (!term) {
-    return true;
-  }
-
-  return (
-    pokemon.name.toLowerCase().includes(term) ||
-    String(pokemon.id).includes(term) ||
-    String(pokemon.id).padStart(4, "0").includes(term)
-  );
+  return name.includes(term) || number.includes(term);
 }
 
-function matchesRegion(
-  pokemon: Pokemon,
-  selectedRegion: RegionFilter,
-  region: Region | undefined,
-): boolean {
-  if (selectedRegion === "all") {
+function matchesRegion(pokemon: Pokemon, regionId: string) {
+  if (regionId === "all") {
     return true;
   }
+
+  const region = REGIONS.find((item) => item.id === regionId);
 
   if (!region) {
     return false;
@@ -60,67 +47,96 @@ function matchesRegion(
   );
 }
 
+function LoadingScreen({ loaded, total }: { loaded: number; total: number }) {
+  let message = "Pokeboo loading......";
+  let percent = 0;
+
+  if (total > 0) {
+    message = `Pokeboo loading... (${loaded} / ${total})`;
+    percent = Math.round((loaded / total) * 100);
+  }
+
+  return (
+    <div className={LOADER_WRAP}>
+      <div className={SPINNER} />
+      <p className={LOADER_TEXT}>{message}</p>
+      <div className={PROGRESS_TRACK}>
+        <div className={PROGRESS_BAR} style={{ width: `${percent}%` }} />
+      </div>
+    </div>
+  );
+}
+
 export default function PokedexApp() {
-  const [pokemonList, setPokemonList] = useState<Pokemon[]>([]);
+  const [allPokemon, setAllPokemon] = useState<Pokemon[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedRegion, setSelectedRegion] = useState<RegionFilter>("all");
+  const [selectedRegion, setSelectedRegion] = useState("all");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [loading, setLoading] = useState(true);
-  const [progress, setProgress] = useState<LoadingProgress>({
-    loaded: 0,
-    total: 0,
-  });
-  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadedCount, setLoadedCount] = useState(0);
+  const [totalCount, setTotalCount] = useState(0);
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
-    let cancelled = false;
+    let isCancelled = false;
 
-    const load = async () => {
+    function updateProgress(loaded: number, total: number) {
+      if (!isCancelled) {
+        setLoadedCount(loaded);
+        setTotalCount(total);
+      }
+    }
+
+    async function loadPokemon() {
       try {
-        setLoading(true);
-        setError(null);
-        const data = await getAllPokemonDetails((loaded, total) => {
-          if (!cancelled) {
-            setProgress({ loaded, total });
-          }
-        });
-        if (!cancelled) {
-          setPokemonList(data);
+        const pokemon = await getAllPokemonDetails(updateProgress);
+
+        if (!isCancelled) {
+          setAllPokemon(pokemon);
         }
-      } catch (caughtError) {
-        if (!cancelled) {
-          const message =
-            caughtError instanceof Error ? caughtError.message : "";
-          setError(message || "Failed to load Pokemon data");
+      } catch (error) {
+        if (!isCancelled) {
+          if (error instanceof Error && error.message) {
+            setErrorMessage(error.message);
+          } else {
+            setErrorMessage("Failed to load Pokemon data");
+          }
         }
       } finally {
-        if (!cancelled) {
-          setLoading(false);
+        if (!isCancelled) {
+          setIsLoading(false);
         }
       }
-    };
+    }
 
-    load();
+    loadPokemon();
+
     return () => {
-      cancelled = true;
+      isCancelled = true;
     };
   }, []);
 
-  const filteredPokemon = useMemo(() => {
-    const region = REGIONS.find(({ id }) => id === selectedRegion);
+  function handleSearchChange(newSearchTerm: string) {
+    setSearchTerm(newSearchTerm);
+    setVisibleCount(PAGE_SIZE);
+  }
 
-    return pokemonList.filter(
-      (pokemon) =>
-        matchesSearchTerm(pokemon, searchTerm) &&
-        matchesRegion(pokemon, selectedRegion, region),
-    );
-  }, [pokemonList, searchTerm, selectedRegion]);
+  function handleRegionChange(newRegion: string) {
+    setSelectedRegion(newRegion);
+    setVisibleCount(PAGE_SIZE);
+  }
 
+  function handleViewMore() {
+    setVisibleCount(visibleCount + PAGE_SIZE);
+  }
+
+  const filteredPokemon = allPokemon.filter(
+    (pokemon) =>
+      matchesSearch(pokemon, searchTerm) &&
+      matchesRegion(pokemon, selectedRegion),
+  );
   const visiblePokemon = filteredPokemon.slice(0, visibleCount);
-  const progressPercent =
-    progress.total > 0
-      ? Math.round((progress.loaded / progress.total) * 100)
-      : 0;
+  const hasMore = visiblePokemon.length < filteredPokemon.length;
 
   return (
     <div className={PAGE_SHELL}>
@@ -132,45 +148,24 @@ export default function PokedexApp() {
         <h1 className={TITLE}>Pokeboo</h1>
       </header>
 
-      {error && <div className={ERROR_BOX}>{error}</div>}
+      {errorMessage && <div className={ERROR_BOX}>{errorMessage}</div>}
 
-      {loading ? (
-        <div className={LOADER_WRAP}>
-          <div className={SPINNER} />
-          <p className={LOADER_TEXT}>
-            Pokeboo loading...
-            {progress.total > 0
-              ? ` (${progress.loaded} / ${progress.total})`
-              : "..."}
-          </p>
-          <div className={PROGRESS_TRACK}>
-            <div
-              className={PROGRESS_BAR}
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
-        </div>
+      {isLoading ? (
+        <LoadingScreen loaded={loadedCount} total={totalCount} />
       ) : (
         <>
           <div className={STICKY_SEARCH}>
             <SearchBar
-              value={searchTerm}
-              onChange={(value) => {
-                setSearchTerm(value);
-                setVisibleCount(PAGE_SIZE);
-              }}
-              regions={REGIONS}
+              searchTerm={searchTerm}
+              onSearchChange={handleSearchChange}
               selectedRegion={selectedRegion}
-              onRegionChange={(value) => {
-                setSelectedRegion(value);
-                setVisibleCount(PAGE_SIZE);
-              }}
+              onRegionChange={handleRegionChange}
             />
           </div>
           <PokemonList
             pokemonList={visiblePokemon}
-            hasMore={visiblePokemon.length < filteredPokemon.length}
-            onViewMore={() => setVisibleCount((count) => count + PAGE_SIZE)}
+            hasMore={hasMore}
+            onViewMore={handleViewMore}
           />
         </>
       )}
