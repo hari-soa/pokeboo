@@ -1,4 +1,6 @@
-export const TYPE_COLORS = {
+import type { PokemonType } from "@/lib/pokeapi";
+
+export const TYPE_COLORS: Record<PokemonType, string> = {
   normal: "bg-stone-400 text-stone-900",
   fire: "bg-orange-500 text-white",
   water: "bg-blue-500 text-white",
@@ -19,7 +21,7 @@ export const TYPE_COLORS = {
   fairy: "bg-pink-300 text-pink-900",
 };
 
-export const TYPE_GLOW = {
+export const TYPE_GLOW: Record<PokemonType, string> = {
   normal: "shadow-stone-400/40",
   fire: "shadow-orange-500/50",
   water: "shadow-blue-500/50",
