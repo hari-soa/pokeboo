@@ -1,4 +1,13 @@
 const BASE_URL = "https://pokeapi.co/api/v2";
+const GRAPHQL_URL = "https://graphql.pokeapi.co/v1beta2";
+const FRENCH_NAMES_QUERY = `
+  query {
+    pokemonspeciesname(where: { language_id: { _eq: 5 } }) {
+      name
+      pokemon_species_id
+    }
+  }
+`;
 const BATCH_SIZE = 40;
 
 export interface PokemonStat {
@@ -61,6 +70,11 @@ interface ApiMove {
 interface ApiFlavorText {
   flavor_text: string;
   language: { name: string };
+}
+
+interface ApiSpeciesName {
+  name: string;
+  pokemon_species_id: number;
 }
 
 interface ApiGenus {
@@ -194,4 +208,25 @@ export async function getAllPokemonDetails(
 
   allPokemon.sort((first, second) => first.id - second.id);
   return allPokemon;
+}
+
+export async function getFrenchNames() {
+  const response = await fetch(GRAPHQL_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: FRENCH_NAMES_QUERY }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch French Pokemon names");
+  }
+
+  const { data } = await response.json();
+  const frenchNames: Record<number, string> = {};
+
+  data.pokemonspeciesname.forEach((item: ApiSpeciesName) => {
+    frenchNames[item.pokemon_species_id] = item.name;
+  });
+
+  return frenchNames;
 }

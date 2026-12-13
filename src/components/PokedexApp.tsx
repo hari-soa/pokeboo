@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { getAllPokemonDetails, type Pokemon } from "@/lib/pokeapi";
+import {
+  getAllPokemonDetails,
+  getFrenchNames,
+  type Pokemon,
+} from "@/lib/pokeapi";
 import { REGIONS } from "@/lib/regions";
 import { playCry } from "@/lib/cry";
 import SearchBar from "@/components/SearchBar";
@@ -26,12 +30,27 @@ import {
 
 const PAGE_SIZE = 100;
 
-function matchesSearch(pokemon: Pokemon, searchTerm: string) {
-  const term = searchTerm.toLowerCase().trim();
-  const name = pokemon.name.toLowerCase();
+function simplifyText(text: string) {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function matchesSearch(
+  pokemon: Pokemon,
+  searchTerm: string,
+  frenchName: string,
+) {
+  const term = simplifyText(searchTerm).trim();
+  const englishName = simplifyText(pokemon.name);
   const number = String(pokemon.id).padStart(4, "0");
 
-  return name.includes(term) || number.includes(term);
+  return (
+    englishName.includes(term) ||
+    simplifyText(frenchName).includes(term) ||
+    number.includes(term)
+  );
 }
 
 function matchesRegion(pokemon: Pokemon, regionId: string) {
@@ -73,6 +92,7 @@ function LoadingScreen({ loaded, total }: { loaded: number; total: number }) {
 
 export default function PokedexApp() {
   const [allPokemon, setAllPokemon] = useState<Pokemon[]>([]);
+  const [frenchNames, setFrenchNames] = useState<Record<number, string>>({});
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedRegion, setSelectedRegion] = useState("all");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -121,6 +141,18 @@ export default function PokedexApp() {
     };
   }, []);
 
+  useEffect(() => {
+    async function loadFrenchNames() {
+      try {
+        setFrenchNames(await getFrenchNames());
+      } catch {
+        setFrenchNames({});
+      }
+    }
+
+    loadFrenchNames();
+  }, []);
+
   function handleSearchChange(newSearchTerm: string) {
     setSearchTerm(newSearchTerm);
     setVisibleCount(PAGE_SIZE);
@@ -142,7 +174,7 @@ export default function PokedexApp() {
 
   const filteredPokemon = allPokemon.filter(
     (pokemon) =>
-      matchesSearch(pokemon, searchTerm) &&
+      matchesSearch(pokemon, searchTerm, frenchNames[pokemon.speciesId] || "") &&
       matchesRegion(pokemon, selectedRegion),
   );
   const visiblePokemon = filteredPokemon.slice(0, visibleCount);
