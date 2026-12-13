@@ -6,7 +6,7 @@ A modern National Pokedex built with **React**, **TypeScript**, **Next.js** and 
 
 - **Full National Dex**: Fetches every Pokemon available from PokeAPI (no hard-coded limit of 100)
 - **Batched loading**: Detail requests run in batches of 40 with a live progress bar
-- **Instant search**: Filter by name or Pokedex number without extra network calls
+- **Instant search**: Filter by English name, French name or Pokedex number, with or without accents
 - **Region filter**: Browse Pokémon introduced in Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, Hisui, or Paldea
 - **View more**: Displays up to 100 Pokemon at a time, with search across the full catalog
 - **Pokemon details**: Click a card to flip it open with an animated sprite, description, base stats, abilities and level up moves
@@ -102,3 +102,4 @@ npm start
 - Detail requests are batched (40 at a time), sorted by official id, and reported via a progress callback
 - Region filters use each Pokémon species' National Pokédex number
 - Search runs entirely on the client against the loaded catalog
+- French names come from one request to the PokeAPI GraphQL endpoint; if it fails, search still works in English
