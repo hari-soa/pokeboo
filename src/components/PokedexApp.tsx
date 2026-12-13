@@ -50,11 +50,11 @@ function matchesRegion(pokemon: Pokemon, regionId: string) {
 }
 
 function LoadingScreen({ loaded, total }: { loaded: number; total: number }) {
-  let message = "Pokeboo loading......";
+  let message = "PokeBoo loading......";
   let percent = 0;
 
   if (total > 0) {
-    message = `Pokeboo loading... (${loaded} / ${total})`;
+    message = `PokeBoo loading... (${loaded} / ${total})`;
     percent = Math.round((loaded / total) * 100);
   }
 
@@ -145,7 +145,7 @@ export default function PokedexApp() {
       <header className={HEADER}>
         <Image
           src="/icon.png"
-          alt="Pokeboo logo"
+          alt="PokeBoo logo"
           width={80}
           height={80}
           className={LOGO}
@@ -156,7 +156,7 @@ export default function PokedexApp() {
           <span className={BADGE_DOT} />
           National Pokedex
         </div>
-        <h1 className={TITLE}>Pokeboo</h1>
+        <h1 className={TITLE}>PokeBoo</h1>
       </header>
 
       {errorMessage && <div className={ERROR_BOX}>{errorMessage}</div>}
