@@ -22,7 +22,6 @@ import {
   GENUS,
   CLOSE_BUTTON,
   CRY_BUTTON,
-  IMAGE_BUTTON,
   SCREEN,
   SPRITE_WRAP,
   SPRITE,
@@ -148,7 +147,6 @@ export default function PokemonDetails({
 }: PokemonDetailsProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [activeTab, setActiveTab] = useState("Info");
-  const [isAnimated, setIsAnimated] = useState(false);
   const [species, setSpecies] = useState<PokemonSpecies>({
     genus: "",
     description: "Loading description...",
@@ -202,9 +200,7 @@ export default function PokemonDetails({
     }
   }
 
-  const showAnimatedImage = isAnimated || !pokemon.image;
-  const sprite = showAnimatedImage ? pokemon.animatedImage : pokemon.image;
-  const canSwitchImage = pokemon.image && pokemon.animatedImage;
+  const sprite = pokemon.animatedImage || pokemon.image;
 
   return (
     <dialog
@@ -250,23 +246,14 @@ export default function PokemonDetails({
                 Play cry
               </button>
             )}
-            {canSwitchImage && (
-              <button
-                type="button"
-                className={IMAGE_BUTTON}
-                onClick={() => setIsAnimated(!isAnimated)}
-              >
-                {isAnimated ? "Show HD" : "Show animated"}
-              </button>
-            )}
             {sprite && (
               <div className={SPRITE_WRAP}>
                 <Image
                   src={sprite}
                   alt={pokemon.name}
-                  width={144}
-                  height={144}
-                  className={showAnimatedImage ? PIXEL_SPRITE : SPRITE}
+                  width={128}
+                  height={128}
+                  className={pokemon.animatedImage ? PIXEL_SPRITE : SPRITE}
                   unoptimized
                 />
               </div>
