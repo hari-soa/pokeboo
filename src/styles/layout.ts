@@ -1,5 +1,6 @@
 export const PAGE_SHELL = "mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8";
 export const HEADER = "mb-10 text-center";
+export const LOGO = "mx-auto mb-4 h-20 w-20";
 export const BADGE =
   "mb-4 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-red-400";
 export const BADGE_DOT = "h-2 w-2 rounded-full bg-red-500 animate-pulse";

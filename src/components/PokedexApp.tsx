@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { getAllPokemonDetails, type Pokemon } from "@/lib/pokeapi";
 import { REGIONS } from "@/lib/regions";
 import SearchBar from "@/components/SearchBar";
@@ -8,6 +9,7 @@ import PokemonList from "@/components/PokemonList";
 import {
   PAGE_SHELL,
   HEADER,
+  LOGO,
   BADGE,
   BADGE_DOT,
   TITLE,
@@ -141,6 +143,15 @@ export default function PokedexApp() {
   return (
     <div className={PAGE_SHELL}>
       <header className={HEADER}>
+        <Image
+          src="/icon.png"
+          alt="Pokeboo logo"
+          width={80}
+          height={80}
+          className={LOGO}
+          priority
+          unoptimized
+        />
         <div className={BADGE}>
           <span className={BADGE_DOT} />
           National Pokedex
