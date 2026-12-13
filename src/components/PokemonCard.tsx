@@ -3,6 +3,7 @@ import type { Pokemon } from "@/lib/pokeapi";
 import { TYPE_COLORS, TYPE_GLOW } from "@/styles/typeColors";
 import {
   CARD,
+  CARD_BUTTON,
   CARD_SHEEN,
   CARD_HEADER,
   CARD_ID,
@@ -20,6 +21,7 @@ import {
 
 interface PokemonCardProps {
   pokemon: Pokemon;
+  onSelect: (pokemon: Pokemon) => void;
 }
 
 function formatDexNumber(id: number): string {
@@ -30,7 +32,10 @@ function formatTenths(value: number): string {
   return (value / 10).toFixed(1);
 }
 
-export default function PokemonCard({ pokemon }: PokemonCardProps) {
+export default function PokemonCard({
+  pokemon,
+  onSelect,
+}: PokemonCardProps) {
   const primaryType = pokemon.types[0] || "normal";
   const glow = TYPE_GLOW[primaryType] || TYPE_GLOW.normal;
 
@@ -75,6 +80,12 @@ export default function PokemonCard({ pokemon }: PokemonCardProps) {
           <span className={STAT_VALUE}>{formatTenths(pokemon.weight)}</span> kg
         </span>
       </div>
+      <button
+        type="button"
+        className={CARD_BUTTON}
+        aria-label={`Show details of ${pokemon.name}`}
+        onClick={() => onSelect(pokemon)}
+      />
     </article>
   );
 }
