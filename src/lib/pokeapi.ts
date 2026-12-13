@@ -1,136 +1,86 @@
 const BASE_URL = "https://pokeapi.co/api/v2";
 const BATCH_SIZE = 40;
 
-export type PokemonType =
-  | "normal"
-  | "fire"
-  | "water"
-  | "electric"
-  | "grass"
-  | "ice"
-  | "fighting"
-  | "poison"
-  | "ground"
-  | "flying"
-  | "psychic"
-  | "bug"
-  | "rock"
-  | "ghost"
-  | "dragon"
-  | "dark"
-  | "steel"
-  | "fairy";
-
 export interface Pokemon {
   id: number;
   speciesId: number;
   name: string;
   image: string | null;
-  types: PokemonType[];
+  types: string[];
   height: number;
   weight: number;
 }
 
-export type ProgressCallback = (loaded: number, total: number) => void;
-
-interface NamedResource {
-  name: string;
+interface PokemonLink {
   url: string;
 }
 
-interface PokemonListResponse {
-  count: number;
-  results: NamedResource[];
+async function getPokemonCount() {
+  const response = await fetch(`${BASE_URL}/pokemon?limit=1`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch Pokemon count");
+  }
+
+  const data = await response.json();
+  return data.count;
 }
 
-interface PokemonDetailsResponse {
-  id: number;
-  name: string;
-  height: number;
-  weight: number;
-  species: NamedResource;
-  sprites: {
-    front_default: string | null;
-    other?: {
-      "official-artwork"?: {
-        front_default: string | null;
-      };
-    };
-  };
-  types: {
-    type: {
-      name: PokemonType;
-    };
-  }[];
+async function getPokemonLinks(): Promise<PokemonLink[]> {
+  const count = await getPokemonCount();
+  const response = await fetch(`${BASE_URL}/pokemon?limit=${count}&offset=0`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch Pokemon list");
+  }
+
+  const data = await response.json();
+  return data.results;
 }
 
-async function fetchJson<ResponseBody>(
-  url: string,
-  errorMessage: string,
-): Promise<ResponseBody> {
+function getIdFromUrl(url: string) {
+  const parts = url.split("/").filter(Boolean);
+  const lastPart = parts[parts.length - 1];
+  return Number(lastPart);
+}
+
+async function getPokemonDetails(url: string): Promise<Pokemon> {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error(errorMessage);
+    throw new Error(`Failed to fetch Pokemon details: ${url}`);
   }
 
-  return (await response.json()) as ResponseBody;
-}
-
-function getSpeciesId(speciesUrl: string): number {
-  const urlSegments = speciesUrl.split("/").filter(Boolean);
-
-  return Number(urlSegments[urlSegments.length - 1]);
-}
-
-export async function getPokemonList(): Promise<NamedResource[]> {
-  const { count } = await fetchJson<PokemonListResponse>(
-    `${BASE_URL}/pokemon?limit=1`,
-    "Failed to fetch Pokemon count",
-  );
-
-  const { results } = await fetchJson<PokemonListResponse>(
-    `${BASE_URL}/pokemon?limit=${count}&offset=0`,
-    "Failed to fetch Pokemon list",
-  );
-
-  return results;
-}
-
-export async function getPokemonDetails(url: string): Promise<Pokemon> {
-  const details = await fetchJson<PokemonDetailsResponse>(
-    url,
-    `Failed to fetch Pokemon details: ${url}`,
-  );
-  const officialArtwork =
-    details.sprites.other?.["official-artwork"]?.front_default;
+  const data = await response.json();
+  const officialArtwork = data.sprites.other?.["official-artwork"]?.front_default;
 
   return {
-    id: details.id,
-    speciesId: getSpeciesId(details.species.url),
-    name: details.name,
-    image: officialArtwork || details.sprites.front_default,
-    types: details.types.map((entry) => entry.type.name),
-    height: details.height,
-    weight: details.weight,
+    id: data.id,
+    speciesId: getIdFromUrl(data.species.url),
+    name: data.name,
+    image: officialArtwork || data.sprites.front_default,
+    types: data.types.map((item: { type: { name: string } }) => item.type.name),
+    height: data.height,
+    weight: data.weight,
   };
 }
 
 export async function getAllPokemonDetails(
-  onProgress?: ProgressCallback,
-): Promise<Pokemon[]> {
-  const pokemonResources = await getPokemonList();
-  const total = pokemonResources.length;
-  const detailedPokemon: Pokemon[] = [];
+  onProgress: (loaded: number, total: number) => void,
+) {
+  const links = await getPokemonLinks();
+  const allPokemon: Pokemon[] = [];
 
-  for (let start = 0; start < total; start += BATCH_SIZE) {
-    const batch = pokemonResources.slice(start, start + BATCH_SIZE);
-    const batchDetails = await Promise.all(
-      batch.map((resource) => getPokemonDetails(resource.url)),
+  for (let start = 0; start < links.length; start += BATCH_SIZE) {
+    const batch = links.slice(start, start + BATCH_SIZE);
+    const batchPokemon = await Promise.all(
+      batch.map((link) => getPokemonDetails(link.url)),
     );
-    detailedPokemon.push(...batchDetails);
-    onProgress?.(Math.min(detailedPokemon.length, total), total);
+
+    allPokemon.push(...batchPokemon);
+    onProgress(allPokemon.length, links.length);
   }
 
-  return detailedPokemon.sort((first, second) => first.id - second.id);
+  allPokemon.sort((first, second) => first.id - second.id);
+  return allPokemon;
 }
