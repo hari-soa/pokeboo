@@ -9,6 +9,7 @@ A modern National Pokedex built with **React**, **TypeScript**, **Next.js** and 
 - **Instant search**: Filter by name or Pokedex number without extra network calls
 - **Region filter**: Browse Pokémon introduced in Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, Hisui, or Paldea
 - **View more**: Displays up to 100 Pokemon at a time, with search across the full catalog
+- **Pokemon details**: Click a card to flip it open with an animated sprite, description, base stats, abilities and level up moves
 - **Type badges**: Color-coded badges for every official type
 - **Responsive grid**: Adaptive layout from 2 to 6 columns
 - **Polished UI**: Dark theme, gradient accents, glass-style cards, sticky search bar
@@ -39,6 +40,7 @@ src/
 ├── components/
 │   ├── PokedexApp.tsx
 │   ├── PokemonCard.tsx
+│   ├── PokemonDetails.tsx
 │   ├── PokemonList.tsx
 │   └── SearchBar.tsx
 ├── lib/
@@ -48,6 +50,7 @@ src/
     ├── globals.css
     ├── layout.ts
     ├── pokemonCard.ts
+    ├── pokemonDetails.ts
     ├── pokemonList.ts
     ├── searchBar.ts
     └── typeColors.ts
