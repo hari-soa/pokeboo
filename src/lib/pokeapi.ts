@@ -1,6 +1,26 @@
 const BASE_URL = "https://pokeapi.co/api/v2";
 const BATCH_SIZE = 40;
 
+export interface PokemonStat {
+  name: string;
+  value: number;
+}
+
+export interface PokemonAbility {
+  name: string;
+  isHidden: boolean;
+}
+
+export interface PokemonMove {
+  name: string;
+  level: number;
+}
+
+export interface PokemonSpecies {
+  genus: string;
+  description: string;
+}
+
 export interface Pokemon {
   id: number;
   speciesId: number;
@@ -9,10 +29,42 @@ export interface Pokemon {
   types: string[];
   height: number;
   weight: number;
+  animatedImage: string | null;
+  stats: PokemonStat[];
+  abilities: PokemonAbility[];
+  moves: PokemonMove[];
 }
 
 interface PokemonLink {
   url: string;
+}
+
+interface ApiStat {
+  base_stat: number;
+  stat: { name: string };
+}
+
+interface ApiAbility {
+  is_hidden: boolean;
+  ability: { name: string };
+}
+
+interface ApiMove {
+  move: { name: string };
+  version_group_details: {
+    level_learned_at: number;
+    move_learn_method: { name: string };
+  }[];
+}
+
+interface ApiFlavorText {
+  flavor_text: string;
+  language: { name: string };
+}
+
+interface ApiGenus {
+  genus: string;
+  language: { name: string };
 }
 
 async function getPokemonCount() {
@@ -44,6 +96,27 @@ function getIdFromUrl(url: string) {
   return Number(lastPart);
 }
 
+function getLevelUpMoves(apiMoves: ApiMove[]) {
+  const moves: PokemonMove[] = [];
+
+  for (const apiMove of apiMoves) {
+    const levelUpDetails = apiMove.version_group_details.filter(
+      (detail) => detail.move_learn_method.name === "level-up",
+    );
+    const latestDetail = levelUpDetails[levelUpDetails.length - 1];
+
+    if (latestDetail) {
+      moves.push({
+        name: apiMove.move.name,
+        level: latestDetail.level_learned_at,
+      });
+    }
+  }
+
+  moves.sort((first, second) => first.level - second.level);
+  return moves;
+}
+
 async function getPokemonDetails(url: string): Promise<Pokemon> {
   const response = await fetch(url);
 
@@ -62,6 +135,42 @@ async function getPokemonDetails(url: string): Promise<Pokemon> {
     types: data.types.map((item: { type: { name: string } }) => item.type.name),
     height: data.height,
     weight: data.weight,
+    animatedImage: data.sprites.other?.showdown?.front_default || null,
+    stats: data.stats.map((item: ApiStat) => ({
+      name: item.stat.name,
+      value: item.base_stat,
+    })),
+    abilities: data.abilities.map((item: ApiAbility) => ({
+      name: item.ability.name,
+      isHidden: item.is_hidden,
+    })),
+    moves: getLevelUpMoves(data.moves),
+  };
+}
+
+export async function getPokemonSpecies(
+  speciesId: number,
+): Promise<PokemonSpecies> {
+  const response = await fetch(`${BASE_URL}/pokemon-species/${speciesId}`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch Pokemon description");
+  }
+
+  const data = await response.json();
+  const englishGenus = data.genera.find(
+    (item: ApiGenus) => item.language.name === "en",
+  );
+  const englishTexts = data.flavor_text_entries.filter(
+    (item: ApiFlavorText) => item.language.name === "en",
+  );
+  const latestText = englishTexts[englishTexts.length - 1];
+
+  return {
+    genus: englishGenus ? englishGenus.genus : "",
+    description: latestText
+      ? latestText.flavor_text.replace(/\s+/g, " ")
+      : "No description available.",
   };
 }
 
