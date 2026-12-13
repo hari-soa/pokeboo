@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { Pokemon } from "@/lib/pokeapi";
 import { TYPE_COLORS, TYPE_GLOW } from "@/styles/typeColors";
 import {
   CARD,
@@ -17,7 +18,19 @@ import {
   STAT_DIVIDER,
 } from "@/styles/pokemonCard";
 
-export default function PokemonCard({ pokemon }) {
+interface PokemonCardProps {
+  pokemon: Pokemon;
+}
+
+function formatDexNumber(id: number): string {
+  return `#${String(id).padStart(4, "0")}`;
+}
+
+function formatMeasurement(tenths: number): string {
+  return (tenths / 10).toFixed(1);
+}
+
+export default function PokemonCard({ pokemon }: PokemonCardProps) {
   const primaryType = pokemon.types[0] || "normal";
   const glow = TYPE_GLOW[primaryType] || TYPE_GLOW.normal;
 
@@ -25,7 +38,7 @@ export default function PokemonCard({ pokemon }) {
     <article className={`${CARD} ${glow}`}>
       <div className={CARD_SHEEN} />
       <div className={CARD_HEADER}>
-        <span className={CARD_ID}>#{String(pokemon.id).padStart(4, "0")}</span>
+        <span className={CARD_ID}>{formatDexNumber(pokemon.id)}</span>
         <div className={TYPES_ROW}>
           {pokemon.types.map((type) => (
             <span
@@ -55,11 +68,11 @@ export default function PokemonCard({ pokemon }) {
       <h2 className={CARD_NAME}>{pokemon.name.replace(/-/g, " ")}</h2>
       <div className={STATS_ROW}>
         <span>
-          <span className={STAT_VALUE}>{(pokemon.height / 10).toFixed(1)}</span> m
+          <span className={STAT_VALUE}>{formatMeasurement(pokemon.height)}</span> m
         </span>
         <span className={STAT_DIVIDER}>|</span>
         <span>
-          <span className={STAT_VALUE}>{(pokemon.weight / 10).toFixed(1)}</span> kg
+          <span className={STAT_VALUE}>{formatMeasurement(pokemon.weight)}</span> kg
         </span>
       </div>
     </article>
