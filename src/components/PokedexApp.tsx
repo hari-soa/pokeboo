@@ -6,6 +6,7 @@ import { getAllPokemonDetails, type Pokemon } from "@/lib/pokeapi";
 import { REGIONS } from "@/lib/regions";
 import SearchBar from "@/components/SearchBar";
 import PokemonList from "@/components/PokemonList";
+import PokemonDetails from "@/components/PokemonDetails";
 import {
   PAGE_SHELL,
   HEADER,
@@ -78,6 +79,7 @@ export default function PokedexApp() {
   const [loadedCount, setLoadedCount] = useState(0);
   const [totalCount, setTotalCount] = useState(0);
   const [errorMessage, setErrorMessage] = useState("");
+  const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | null>(null);
 
   useEffect(() => {
     let isCancelled = false;
@@ -177,8 +179,16 @@ export default function PokedexApp() {
             pokemonList={visiblePokemon}
             hasMore={hasMore}
             onViewMore={handleViewMore}
+            onSelect={setSelectedPokemon}
           />
         </>
+      )}
+
+      {selectedPokemon && (
+        <PokemonDetails
+          pokemon={selectedPokemon}
+          onClose={() => setSelectedPokemon(null)}
+        />
       )}
     </div>
   );

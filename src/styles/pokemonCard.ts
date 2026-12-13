@@ -1,5 +1,7 @@
 export const CARD =
   "group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-4 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25";
+export const CARD_BUTTON =
+  "absolute inset-0 z-20 cursor-pointer rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-400";
 export const CARD_SHEEN =
   "absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 pointer-events-none";
 export const CARD_HEADER = "relative flex items-start justify-between mb-2";

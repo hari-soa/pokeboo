@@ -11,12 +11,14 @@ interface PokemonListProps {
   pokemonList: Pokemon[];
   hasMore: boolean;
   onViewMore: () => void;
+  onSelect: (pokemon: Pokemon) => void;
 }
 
 export default function PokemonList({
   pokemonList,
   hasMore,
   onViewMore,
+  onSelect,
 }: PokemonListProps) {
   if (!pokemonList.length) {
     return (
@@ -30,7 +32,11 @@ export default function PokemonList({
     <>
       <div className={GRID}>
         {pokemonList.map((pokemon) => (
-          <PokemonCard key={pokemon.id} pokemon={pokemon} />
+          <PokemonCard
+            key={pokemon.id}
+            pokemon={pokemon}
+            onSelect={onSelect}
+          />
         ))}
       </div>
       {hasMore && (
