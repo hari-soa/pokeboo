@@ -1,6 +1,6 @@
 # Pokeboo
 
-A modern National Pokedex built with **Next.js** and **Tailwind CSS**. It loads the complete Pokemon catalog from [PokeAPI](https://pokeapi.co/), with official artwork, type badges, height and weight, and instant client-side search.
+A modern National Pokedex built with **React**, **TypeScript**, **Next.js** and **Tailwind CSS**. It loads the complete Pokemon catalog from [PokeAPI](https://pokeapi.co/), with official artwork, type badges, height and weight, and instant client-side search.
 
 ## Features
 
@@ -17,6 +17,7 @@ A modern National Pokedex built with **Next.js** and **Tailwind CSS**. It loads 
 
 - **Framework**: [Next.js](https://nextjs.org/) (App Router)
 - **UI**: [React](https://react.dev/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/) (strict mode)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) with class constants in `src/styles`
 - **API**: [PokeAPI](https://pokeapi.co/)
 - **Images**: `next/image` with remote GitHub sprite host
@@ -26,22 +27,23 @@ A modern National Pokedex built with **Next.js** and **Tailwind CSS**. It loads 
 ```text
 src/
 ├── app/
-│   ├── layout.js
-│   └── page.js
+│   ├── layout.tsx
+│   └── page.tsx
 ├── components/
-│   ├── PokedexApp.js
-│   ├── PokemonCard.js
-│   ├── PokemonList.js
-│   └── SearchBar.js
+│   ├── PokedexApp.tsx
+│   ├── PokemonCard.tsx
+│   ├── PokemonList.tsx
+│   └── SearchBar.tsx
 ├── lib/
-│   └── pokeapi.js
+│   ├── pokeapi.ts
+│   └── regions.ts
 └── styles/
     ├── globals.css
-    ├── layout.js
-    ├── pokemonCard.js
-    ├── pokemonList.js
-    ├── searchBar.js
-    └── typeColors.js
+    ├── layout.ts
+    ├── pokemonCard.ts
+    ├── pokemonList.ts
+    ├── searchBar.ts
+    └── typeColors.ts
 ```
 
 ## Getting Started
@@ -53,8 +55,8 @@ src/
 ### Installation
 
 ```bash
-git clone https://github.com/hari-soa/pokedex.git
-cd pokedex
+git clone https://github.com/hari-soa/pokeboo.git
+cd pokeboo
 npm install
 ```
 
@@ -80,7 +82,7 @@ npm start
 | `npm run dev` | Start the Next.js development server |
 | `npm run build` | Create an optimized production build |
 | `npm start` | Serve the production build |
-| `npm run lint` | Run the Next.js linter |
+| `npm run typecheck` | Check TypeScript types without emitting files |
 
 ## Data Notes
 
