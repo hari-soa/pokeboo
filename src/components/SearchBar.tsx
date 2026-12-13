@@ -8,20 +8,18 @@ import {
   SEARCH_CLEAR,
   REGION_SELECT,
 } from "@/styles/searchBar";
-import type { Region, RegionFilter } from "@/lib/regions";
+import { REGIONS } from "@/lib/regions";
 
 interface SearchBarProps {
-  value: string;
-  onChange: (value: string) => void;
-  regions: readonly Region[];
-  selectedRegion: RegionFilter;
-  onRegionChange: (region: RegionFilter) => void;
+  searchTerm: string;
+  onSearchChange: (searchTerm: string) => void;
+  selectedRegion: string;
+  onRegionChange: (region: string) => void;
 }
 
 export default function SearchBar({
-  value,
-  onChange,
-  regions,
+  searchTerm,
+  onSearchChange,
   selectedRegion,
   onRegionChange,
 }: SearchBarProps) {
@@ -45,16 +43,16 @@ export default function SearchBar({
           </svg>
           <input
             type="search"
-            value={value}
-            onChange={(event) => onChange(event.target.value)}
+            value={searchTerm}
+            onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Search by name or number..."
             className={SEARCH_INPUT}
             autoComplete="off"
           />
-          {value && (
+          {searchTerm && (
             <button
               type="button"
-              onClick={() => onChange("")}
+              onClick={() => onSearchChange("")}
               className={SEARCH_CLEAR}
             >
               Clear
@@ -67,12 +65,10 @@ export default function SearchBar({
             id="pokedex-region"
             className={REGION_SELECT}
             value={selectedRegion}
-            onChange={(event) =>
-              onRegionChange(event.target.value as RegionFilter)
-            }
+            onChange={(event) => onRegionChange(event.target.value)}
           >
             <option value="all">All regions</option>
-            {regions.map((region) => (
+            {REGIONS.map((region) => (
               <option key={region.id} value={region.id}>
                 {region.name}
               </option>
