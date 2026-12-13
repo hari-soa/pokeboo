@@ -27,6 +27,7 @@ A modern National Pokedex built with **React**, **TypeScript**, **Next.js** and 
 ```text
 src/
 ├── app/
+│   ├── icon.png
 │   ├── layout.tsx
 │   └── page.tsx
 ├── components/
