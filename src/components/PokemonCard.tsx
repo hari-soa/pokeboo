@@ -26,8 +26,8 @@ function formatDexNumber(id: number): string {
   return `#${String(id).padStart(4, "0")}`;
 }
 
-function formatMeasurement(tenths: number): string {
-  return (tenths / 10).toFixed(1);
+function formatTenths(value: number): string {
+  return (value / 10).toFixed(1);
 }
 
 export default function PokemonCard({ pokemon }: PokemonCardProps) {
@@ -68,11 +68,11 @@ export default function PokemonCard({ pokemon }: PokemonCardProps) {
       <h2 className={CARD_NAME}>{pokemon.name.replace(/-/g, " ")}</h2>
       <div className={STATS_ROW}>
         <span>
-          <span className={STAT_VALUE}>{formatMeasurement(pokemon.height)}</span> m
+          <span className={STAT_VALUE}>{formatTenths(pokemon.height)}</span> m
         </span>
         <span className={STAT_DIVIDER}>|</span>
         <span>
-          <span className={STAT_VALUE}>{formatMeasurement(pokemon.weight)}</span> kg
+          <span className={STAT_VALUE}>{formatTenths(pokemon.weight)}</span> kg
         </span>
       </div>
     </article>
