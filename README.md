@@ -11,6 +11,8 @@ A modern National Pokedex built with **React**, **TypeScript**, **Next.js** and 
 - **View more**: Displays up to 100 Pokemon at a time, with search across the full catalog
 - **Pokemon details**: Click a card to flip it open with an animated sprite, description, base stats, abilities and level up moves
 - **Cries**: Hear the Pokemon cry as soon as you click its card, and replay it from the details view
+- **Offline mode**: After one visit online, the app, Pokemon data, images and cries are saved on the device
+- **Automatic updates**: New Pokemon are downloaded the next time the app opens online, and saved data is refreshed daily
 - **Type badges**: Color-coded badges for every official type
 - **Responsive grid**: Adaptive layout from 2 to 6 columns
 - **Polished UI**: Dark theme, gradient accents, glass-style cards, sticky search bar
@@ -37,7 +39,8 @@ src/
 │   ├── icon3.png
 │   ├── layout.tsx
 │   ├── manifest.ts
-│   └── page.tsx
+│   ├── page.tsx
+│   └── sw.ts
 ├── components/
 │   ├── PokedexApp.tsx
 │   ├── PokemonCard.tsx
@@ -46,8 +49,11 @@ src/
 │   └── SearchBar.tsx
 ├── lib/
 │   ├── cry.ts
+│   ├── offlineMedia.ts
 │   ├── pokeapi.ts
-│   └── regions.ts
+│   ├── regions.ts
+│   ├── storage.ts
+│   └── usePokedexData.ts
 └── styles/
     ├── globals.css
     ├── layout.ts
@@ -102,4 +108,6 @@ npm start
 - Detail requests are batched (40 at a time), sorted by official id, and reported via a progress callback
 - Region filters use each Pokémon species' National Pokédex number
 - Search runs entirely on the client against the loaded catalog
+- Data is saved in IndexedDB; images and cries are saved in the Cache Storage
+- Offline mode needs a production build served over HTTPS or on localhost
 - French names come from one request to the PokeAPI GraphQL endpoint; if it fails, search still works in English
