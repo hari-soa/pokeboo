@@ -9,6 +9,7 @@ const FRENCH_NAMES_QUERY = `
   }
 `;
 const BATCH_SIZE = 40;
+const ALWAYS_CHECK: RequestInit = { cache: "no-cache" };
 
 export interface PokemonStat {
   name: string;
@@ -83,7 +84,7 @@ interface ApiGenus {
 }
 
 async function getPokemonCount() {
-  const response = await fetch(`${BASE_URL}/pokemon?limit=1`);
+  const response = await fetch(`${BASE_URL}/pokemon?limit=1`, ALWAYS_CHECK);
 
   if (!response.ok) {
     throw new Error("Failed to fetch Pokemon count");
@@ -93,9 +94,12 @@ async function getPokemonCount() {
   return data.count;
 }
 
-async function getPokemonLinks(): Promise<PokemonLink[]> {
+export async function getPokemonLinks(): Promise<PokemonLink[]> {
   const count = await getPokemonCount();
-  const response = await fetch(`${BASE_URL}/pokemon?limit=${count}&offset=0`);
+  const response = await fetch(
+    `${BASE_URL}/pokemon?limit=${count}&offset=0`,
+    ALWAYS_CHECK,
+  );
 
   if (!response.ok) {
     throw new Error("Failed to fetch Pokemon list");
@@ -133,7 +137,7 @@ function getLevelUpMoves(apiMoves: ApiMove[]) {
 }
 
 async function getPokemonDetails(url: string): Promise<Pokemon> {
-  const response = await fetch(url);
+  const response = await fetch(url, ALWAYS_CHECK);
 
   if (!response.ok) {
     throw new Error(`Failed to fetch Pokemon details: ${url}`);
@@ -167,7 +171,10 @@ async function getPokemonDetails(url: string): Promise<Pokemon> {
 export async function getPokemonSpecies(
   speciesId: number,
 ): Promise<PokemonSpecies> {
-  const response = await fetch(`${BASE_URL}/pokemon-species/${speciesId}`);
+  const response = await fetch(
+    `${BASE_URL}/pokemon-species/${speciesId}`,
+    ALWAYS_CHECK,
+  );
 
   if (!response.ok) {
     throw new Error("Failed to fetch Pokemon description");
@@ -191,9 +198,9 @@ export async function getPokemonSpecies(
 }
 
 export async function getAllPokemonDetails(
+  links: PokemonLink[],
   onProgress: (loaded: number, total: number) => void,
 ) {
-  const links = await getPokemonLinks();
   const allPokemon: Pokemon[] = [];
 
   for (let start = 0; start < links.length; start += BATCH_SIZE) {
