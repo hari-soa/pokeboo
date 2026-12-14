@@ -1,12 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import {
-  getAllPokemonDetails,
-  getFrenchNames,
-  type Pokemon,
-} from "@/lib/pokeapi";
+import type { Pokemon } from "@/lib/pokeapi";
+import { usePokedexData } from "@/lib/usePokedexData";
 import { REGIONS } from "@/lib/regions";
 import { playCry } from "@/lib/cry";
 import SearchBar from "@/components/SearchBar";
@@ -26,6 +23,7 @@ import {
   PROGRESS_TRACK,
   PROGRESS_BAR,
   STICKY_SEARCH,
+  STATUS,
 } from "@/styles/layout";
 
 const PAGE_SIZE = 100;
@@ -91,67 +89,20 @@ function LoadingScreen({ loaded, total }: { loaded: number; total: number }) {
 }
 
 export default function PokedexApp() {
-  const [allPokemon, setAllPokemon] = useState<Pokemon[]>([]);
-  const [frenchNames, setFrenchNames] = useState<Record<number, string>>({});
+  const {
+    allPokemon,
+    speciesList,
+    frenchNames,
+    isLoading,
+    loadedCount,
+    totalCount,
+    errorMessage,
+    offlineStatus,
+  } = usePokedexData();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedRegion, setSelectedRegion] = useState("all");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadedCount, setLoadedCount] = useState(0);
-  const [totalCount, setTotalCount] = useState(0);
-  const [errorMessage, setErrorMessage] = useState("");
   const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | null>(null);
-
-  useEffect(() => {
-    let isCancelled = false;
-
-    function updateProgress(loaded: number, total: number) {
-      if (!isCancelled) {
-        setLoadedCount(loaded);
-        setTotalCount(total);
-      }
-    }
-
-    async function loadPokemon() {
-      try {
-        const pokemon = await getAllPokemonDetails(updateProgress);
-
-        if (!isCancelled) {
-          setAllPokemon(pokemon);
-        }
-      } catch (error) {
-        if (!isCancelled) {
-          if (error instanceof Error && error.message) {
-            setErrorMessage(error.message);
-          } else {
-            setErrorMessage("Failed to load Pokemon data");
-          }
-        }
-      } finally {
-        if (!isCancelled) {
-          setIsLoading(false);
-        }
-      }
-    }
-
-    loadPokemon();
-
-    return () => {
-      isCancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
-    async function loadFrenchNames() {
-      try {
-        setFrenchNames(await getFrenchNames());
-      } catch {
-        setFrenchNames({});
-      }
-    }
-
-    loadFrenchNames();
-  }, []);
 
   function handleSearchChange(newSearchTerm: string) {
     setSearchTerm(newSearchTerm);
@@ -197,6 +148,7 @@ export default function PokedexApp() {
           National Pokedex
         </div>
         <h1 className={TITLE}>PokeBoo</h1>
+        {offlineStatus && <p className={STATUS}>{offlineStatus}</p>}
       </header>
 
       {errorMessage && <div className={ERROR_BOX}>{errorMessage}</div>}
@@ -225,6 +177,7 @@ export default function PokedexApp() {
       {selectedPokemon && (
         <PokemonDetails
           pokemon={selectedPokemon}
+          savedSpecies={speciesList[selectedPokemon.speciesId]}
           onClose={() => setSelectedPokemon(null)}
         />
       )}

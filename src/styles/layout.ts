@@ -6,6 +6,7 @@ export const BADGE =
 export const BADGE_DOT = "h-2 w-2 rounded-full bg-red-500 animate-pulse";
 export const TITLE =
   "bg-gradient-to-r from-white via-white to-red-300 bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl";
+export const STATUS = "mt-3 text-xs text-pokedex-muted";
 export const ERROR_BOX =
   "mx-auto mb-8 max-w-md rounded-2xl border border-red-500/30 bg-red-500/10 px-6 py-5 text-center text-red-300";
 export const LOADER_WRAP = "mx-auto flex max-w-md flex-col items-center gap-4 py-20";

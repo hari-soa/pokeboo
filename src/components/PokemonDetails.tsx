@@ -138,16 +138,18 @@ function MovesTab({ pokemon }: { pokemon: Pokemon }) {
 
 interface PokemonDetailsProps {
   pokemon: Pokemon;
+  savedSpecies?: PokemonSpecies;
   onClose: () => void;
 }
 
 export default function PokemonDetails({
   pokemon,
+  savedSpecies,
   onClose,
 }: PokemonDetailsProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [activeTab, setActiveTab] = useState("Info");
-  const [species, setSpecies] = useState<PokemonSpecies>({
+  const [fetchedSpecies, setFetchedSpecies] = useState<PokemonSpecies>({
     genus: "",
     description: "Loading description...",
   });
@@ -167,6 +169,10 @@ export default function PokemonDetails({
   }, []);
 
   useEffect(() => {
+    if (savedSpecies) {
+      return;
+    }
+
     let isCancelled = false;
 
     async function loadSpecies() {
@@ -174,11 +180,11 @@ export default function PokemonDetails({
         const loadedSpecies = await getPokemonSpecies(pokemon.speciesId);
 
         if (!isCancelled) {
-          setSpecies(loadedSpecies);
+          setFetchedSpecies(loadedSpecies);
         }
       } catch {
         if (!isCancelled) {
-          setSpecies({ genus: "", description: "Description unavailable." });
+          setFetchedSpecies({ genus: "", description: "Description unavailable." });
         }
       }
     }
@@ -188,7 +194,9 @@ export default function PokemonDetails({
     return () => {
       isCancelled = true;
     };
-  }, [pokemon.speciesId]);
+  }, [pokemon.speciesId, savedSpecies]);
+
+  const species = savedSpecies || fetchedSpecies;
 
   function closeDialog() {
     dialogRef.current?.close();
